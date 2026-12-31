@@ -1,53 +1,43 @@
-import { Page, expect } from '@playwright/test';
+import { Page } from '@playwright/test';
 
 export class WishlistPage {
 
-constructor(private page: Page) {}
+    constructor(private page: Page) { }
 
-async addToWishlist() {
-    await this.page.getByRole('button', {
-        name: 'Add to wishlist'
-    }).click();
-}
+    async addToWishlist() {
 
-async openWishlist() {
-    await this.page.getByRole('link', {
-        name: 'Wishlist',
-        exact: true
-    }).click();
-}
+        await this.page.getByRole('button', {
+            name: 'Add to wishlist'
+        }).click();
+    }
 
-async changeQuantity(qty: string) {
-    await this.page.locator('.qty-input').fill(qty);
-}
+    async openWishlist() {
 
-async updateWishlist() {
-    await this.page.getByRole('button', {
-        name: 'Update wishlist'
-    }).click();
-}
+        await this.page.getByRole('link', {
+            name: 'Wishlist',
+            exact: true
+        }).click();
+    }
 
-async verifySubtotal(qty: number) {
-    const row = this.page.locator('.cart-item-row').first();
+    // Select all products for Cart
+    async selectAddToCartCheckbox() {
 
-    const priceText = await row.locator('.product-unit-price').innerText();
-    const subtotalText = await row.locator('.product-subtotal').innerText();
+        const checkboxes = this.page.locator(
+            'input[name="addtocart"]'
+        );
 
-    const price = Number(priceText.replace(/[^0-9.]/g, ''));
-    const subtotal = Number(subtotalText.replace(/[^0-9.]/g, ''));
+        const count = await checkboxes.count();
 
-    expect(subtotal).toBeCloseTo(price * qty, 2);
-}
+        for (let i = 0; i < count; i++) {
+            await checkboxes.nth(i).check();
+        }
+    }
 
-async selectAddToCartCheckbox() {
-    await this.page.locator('input[name="addtocart"]').check();
-}
+    async clickAddToCart() {
 
-async clickAddToCart() {
-    await this.page.getByRole('button', {
-        name: 'Add to cart'
-    }).click();
-}
-
+        await this.page.getByRole('button', {
+            name: 'Add to cart'
+        }).click();
+    }
 
 }
