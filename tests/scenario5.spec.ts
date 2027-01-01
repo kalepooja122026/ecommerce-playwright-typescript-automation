@@ -3,23 +3,13 @@ import { WishlistPage } from '../pages/WishlistPage';
 import { SearchPage } from '../pages/SearchPage';
 import { CartPage } from '../pages/CartPage';
 import { RegisterPage } from '../pages/RegisterPage';
+import { testData } from '../utils/testData';
 
 test.setTimeout(120000);
 
-
 test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
 
-    // Dynamic User Details
-    const timestamp = Date.now();
-
-    const userData = {
-        firstName: 'Test',
-        lastName: 'User',
-        email: `testuser${timestamp}@gmail.com`,
-        password: 'Test@12345'
-    };
-
-    console.log('Generated Email:', userData.email);
+    console.log('Generated Email:', testData.email);
 
     const register = new RegisterPage(page);
     const search = new SearchPage(page);
@@ -38,10 +28,10 @@ test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
     console.log('Step 3: Registering New User');
 
     await register.registerUser(
-        userData.firstName,
-        userData.lastName,
-        userData.email,
-        userData.password
+        testData.firstName,
+        testData.lastName,
+        testData.email,
+        testData.password
     );
 
     // Step 4: Verify Registration
@@ -51,7 +41,7 @@ test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
 
     await expect(
         page.locator('a.account[href="/customer/info"]').first()
-    ).toHaveText(userData.email);
+    ).toHaveText(testData.email);
 
     console.log('1. User registration is successful!');
 
@@ -73,7 +63,6 @@ test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
 
     // Step 9: Click Top
     console.log('Step 9: Clicking Top Product');
-
     await search.clickProduct("50's Rockabilly Polka Dot Top JR Plus Size");
 
     // Step 10: Add Top to Wishlist
@@ -156,5 +145,4 @@ test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
     console.log('6. User logged out successfully!');
 
     console.log('Scenario 5 Completed Successfully!');
-
 });
