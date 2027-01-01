@@ -1,10 +1,11 @@
+
 import { Page, Locator } from '@playwright/test';
 
 export class RegisterPage {
 
     readonly page: Page;
     readonly registerLink: Locator;
-    readonly genderMale: Locator;
+    readonly genderFemale: Locator;
     readonly firstName: Locator;
     readonly lastName: Locator;
     readonly email: Locator;
@@ -18,7 +19,7 @@ export class RegisterPage {
         this.page = page;
 
         this.registerLink = page.locator('.ico-register');
-        this.genderMale = page.locator('#gender-male');
+        this.genderFemale = page.locator('#gender-female');
         this.firstName = page.locator('#FirstName');
         this.lastName = page.locator('#LastName');
         this.email = page.locator('#Email');
@@ -43,7 +44,7 @@ export class RegisterPage {
         password: string
     ) {
 
-        await this.genderMale.check();
+        await this.genderFemale.check();
         await this.firstName.fill(firstName);
         await this.lastName.fill(lastName);
         await this.email.fill(email);

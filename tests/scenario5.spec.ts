@@ -6,6 +6,7 @@ import { RegisterPage } from '../pages/RegisterPage';
 
 test.setTimeout(120000);
 
+
 test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
 
     // Dynamic User Details
@@ -73,9 +74,7 @@ test('Scenario 5 - Wishlist to Cart Validation', async ({ page }) => {
     // Step 9: Click Top
     console.log('Step 9: Clicking Top Product');
 
-    await search.clickProduct(
-        "50's Rockabilly Polka Dot Top JR Plus Size"
-    );
+    await search.clickProduct("50's Rockabilly Polka Dot Top JR Plus Size");
 
     // Step 10: Add Top to Wishlist
     console.log('Step 10: Adding Top to Wishlist');
